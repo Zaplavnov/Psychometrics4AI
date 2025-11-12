@@ -32,8 +32,8 @@ from tenacity import retry, stop_after_attempt, wait_exponential
 
 # Add shared modules to path
 import os
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'shared'))
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'shared'))  # multi_model_studies/shared
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 
 from risk_taking import get_prompt
 from portal import get_model_response
@@ -276,10 +276,10 @@ def main():
     """Main execution function with parallel model execution"""
     # Configuration
     models_to_test = [
-        'openai-gpt-3.5-turbo-0125',
-        "gpt-4",
-        "gpt-4o",
-        "llama",
+        # 'openai-gpt-3.5-turbo-0125',
+        # "gpt-4",
+        # "gpt-4o",
+        # "llama",
         "deepseek"
     ]
 

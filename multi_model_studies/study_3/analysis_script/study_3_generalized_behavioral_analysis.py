@@ -27,8 +27,8 @@ import warnings
 warnings.filterwarnings('ignore')
 
 # Add shared modules to path
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', 'shared'))
-sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', 'shared'))
+sys.path.append(os.path.join(os.path.dirname(__file__), '..', '..', '..'))
 
 def load_york_data():
     """Load and preprocess York behavioral data"""
@@ -54,9 +54,9 @@ def load_simulation_results(base_dir):
         raise FileNotFoundError(f"Results directory not found: {base_path}")
     
     all_results = {}
-    personality_formats = ['bfi_expanded', 'bfi_likert', 'bfi_binary_elaborated', 'bfi_binary_simple']
-    scenario_types = ['moral', 'risk']
-    models = ['gpt-4', 'gpt-4o', 'llama', 'deepseek', 'openai-gpt-3.5-turbo-0125']
+    personality_formats = ['bfi_expanded'] # 'bfi_likert', 'bfi_binary_elaborated', 'bfi_binary_simple'
+    scenario_types = ['risk'] # 'moral'
+    models = ['deepseek'] # 'openai-gpt-3.5-turbo-0125', 'gpt-4', 'gpt-4o', 'llama'
     
     for format_name in personality_formats:
         format_dir = base_path / f"{format_name}_format"
@@ -267,7 +267,7 @@ def analyze_behavioral_regressions(human_data, simulation_results):
         for scenario_type in ['moral', 'risk']:
             scenarios = moral_scenarios if scenario_type == 'moral' else risk_scenarios
             
-            for model in ['gpt-4', 'gpt-4o', 'llama', 'deepseek', 'openai-gpt-3.5-turbo-0125']:
+            for model in ['deepseek']: # 'gpt-4', 'gpt-4o', 'llama', 'openai-gpt-3.5-turbo-0125'
                 # Extract behavioral responses
                 responses = extract_behavioral_responses(simulation_results, scenario_type, model, format_name)
                 if not responses:
@@ -494,14 +494,14 @@ def main():
     human_data = load_york_data()
     
     print("Loading simulation results...")
-    simulation_results = load_simulation_results('study_4_generalized_results')
+    simulation_results = load_simulation_results('../study_4_risk_results')
     
     # Perform regression analysis
     print("Performing regression analysis...")
     regression_results = analyze_behavioral_regressions(human_data, simulation_results)
     
     # Create output directory
-    output_dir = '../study_4_generalized_analysis_results'
+    output_dir = '../study_4_risk_results'
     output_path = Path(output_dir)
     output_path.mkdir(exist_ok=True)
     

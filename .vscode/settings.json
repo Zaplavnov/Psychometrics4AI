@@ -1,0 +1,5 @@
+{
+    "python.analysis.extraPaths": [
+        "./multi_model_studies/shared"
+    ]
+}

@@ -40,7 +40,7 @@ def load_human_data():
     print(f"Filtered human data shape: {data.shape}")
     return data
 
-def load_simulation_results(model, results_dir="study_4_risk_results"):
+def load_simulation_results(model, results_dir="../study_4_risk_results"):
     """Load LLM simulation results for a specific model"""
     results_path = Path(results_dir)
     
@@ -223,7 +223,7 @@ def compare_with_human_baseline(human_data):
     
     return pd.DataFrame(results)
 
-def visualize_results(all_results, output_dir="study_4_risk_results"):
+def visualize_results(all_results, output_dir="../study_4_risk_results"):
     """Create visualizations of the regression results"""
     output_path = Path(output_dir)
     
@@ -352,7 +352,7 @@ def main():
     human_data = load_human_data()
     
     # Models to analyze (based on your current temp1 simulation files)
-    models = ['gpt-4', 'gpt-4o', 'llama', 'deepseek', 'openai-gpt-3.5-turbo-0125']
+    models = ['deepseek'] # 'gpt-4', 'gpt-4o', 'llama', 'openai-gpt-3.5-turbo-0125'
     
     # Run human baseline analysis
     human_results = compare_with_human_baseline(human_data)
@@ -384,7 +384,7 @@ def main():
         combined_results = pd.concat(all_results + [human_results], ignore_index=True)
         
         # Save results
-        output_path = Path("study_4_risk_results")
+        output_path = Path("../study_4_risk_results")
         output_path.mkdir(exist_ok=True)
         combined_results.to_csv(output_path / 'risk_regression_results.csv', index=False)
         
